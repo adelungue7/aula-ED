@@ -18,12 +18,12 @@ public class UsaLista {
         listaProduto.exibir();
 
         System.out.println("REMOÇÃO");
-        if(listaProduto.remover(1)) {
+        if(listaProduto.remover(2)) {
             System.out.println("Produto removido!");
+            listaProduto.exibir();
         }
         else {
             System.out.println("Esse produto não existe (id não encontrado)");
-            listaProduto.exibir();
         }
     }
 }

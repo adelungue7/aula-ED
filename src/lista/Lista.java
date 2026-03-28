@@ -62,11 +62,12 @@ public class Lista {
 
     public boolean remover(int id) {
         //buscar produto
-        No remov = inicio;
+        No remov = inicio, anterior = inicio;
         while(remov!=null) {
             if(id==remov.getProduto().getId()) {
                 break;
             }
+            anterior=remov;
             remov = remov.getProx();
         }
         if(remov!= null) {
@@ -74,7 +75,12 @@ public class Lista {
                 inicio = remov.getProx();
                 remov.setProx(null);
             } else if(remov == atual) {
-                
+                atual = anterior;
+                aux = anterior;
+                anterior.setProx(null);
+            } else {
+                anterior.setProx(remov.getProx());
+                remov.setProx(null);
             }
             return true;
         }
