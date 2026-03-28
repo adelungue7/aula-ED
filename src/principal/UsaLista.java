@@ -17,6 +17,12 @@ public class UsaLista {
 
         listaProduto.exibir();
 
+        listaProduto.inverter();
+
+        System.out.println();
+
+        listaProduto.exibir();
+
         System.out.println("REMOÇÃO");
         if(listaProduto.remover(2)) {
             System.out.println("Produto removido!");
@@ -25,5 +31,8 @@ public class UsaLista {
         else {
             System.out.println("Esse produto não existe (id não encontrado)");
         }
+        listaProduto.limpar();
+        System.out.println();
+        listaProduto.exibir();
     }
 }

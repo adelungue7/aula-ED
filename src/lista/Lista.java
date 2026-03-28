@@ -4,18 +4,17 @@ import modelo.Produto;
 
 public class Lista {
 
-    private No inicio,atual,aux;
+    private No inicio, atual, aux;
 
     public void inserir(Produto produto) {
-        if(inicio == null) {
+        if (inicio == null) {
             inicio = new No(produto, null);
             aux = inicio;
-        }
-        else{
+        } else {
             atual = new No(produto, null);
             aux.setProx(atual);
-            aux=atual;
-            
+            aux = atual;
+
         }
     }
 
@@ -23,8 +22,8 @@ public class Lista {
     public void exibir() {
 
         No exibir = inicio;
-
-        while(exibir!=null) {
+        System.out.println("Segue lista abaixo: ");
+        while (exibir != null) {
             System.out.println(exibir.getProduto());
             exibir = exibir.getProx();
         }
@@ -34,8 +33,8 @@ public class Lista {
 
         No exibir = inicio;
 
-        while(exibir!=null) {
-            if(id == exibir.getProduto().getId()) {
+        while (exibir != null) {
+            if (id == exibir.getProduto().getId()) {
                 System.out.println(exibir.getProduto());
                 return exibir.getProduto();
             }
@@ -44,11 +43,11 @@ public class Lista {
         return null;
     }
 
-    public boolean atualizar(double preco,int id) {
+    public boolean atualizar(double preco, int id) {
         No exibir = inicio;
 
-        while(exibir!=null) {
-            if(id == exibir.getProduto().getId()) {
+        while (exibir != null) {
+            if (id == exibir.getProduto().getId()) {
                 exibir.getProduto().setPreco(preco);
                 System.out.println("Preço atualizado com sucesso!" + " \nProduto: " + exibir.getProduto().getName() +
                         "\nNovo valor: R$" + exibir.getProduto().getPreco());
@@ -63,18 +62,18 @@ public class Lista {
     public boolean remover(int id) {
         //buscar produto
         No remov = inicio, anterior = inicio;
-        while(remov!=null) {
-            if(id==remov.getProduto().getId()) {
+        while (remov != null) {
+            if (id == remov.getProduto().getId()) {
                 break;
             }
-            anterior=remov;
+            anterior = remov;
             remov = remov.getProx();
         }
-        if(remov!= null) {
-            if(remov==inicio) {
+        if (remov != null) {
+            if (remov == inicio) {
                 inicio = remov.getProx();
                 remov.setProx(null);
-            } else if(remov == atual) {
+            } else if (remov == atual) {
                 atual = anterior;
                 aux = anterior;
                 anterior.setProx(null);
@@ -85,5 +84,37 @@ public class Lista {
             return true;
         }
         return false;
+    }
+
+    public void inverter() {
+        {
+            if (inicio == null || inicio.getProx() == null) {
+                return;
+            }
+
+            No anterior = null;
+            No atual = inicio;
+            No proximo;
+
+            while (atual != null) {
+
+                proximo = atual.getProx();
+
+                atual.setProx(anterior);
+
+                anterior = atual;
+                atual = proximo;
+            }
+
+            inicio = anterior;
+            aux = inicio;
+        }
+    }
+    public void limpar() {
+        while (inicio != null) {
+            remover(inicio.getProduto().getId());
+        }
+
+        System.out.println("produtos removidos.");
     }
 }
